@@ -1,0 +1,4 @@
+# dependências do renderizador (instale com: cd video-render && npm install)
+node_modules/
+# prévias temporárias do render.js preview
+video-render/preview-*.png

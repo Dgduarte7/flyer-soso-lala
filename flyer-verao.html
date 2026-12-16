@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Flyer 3D – Soso &amp; Lala – Tá calor?</title>
+<!--
+  Campanha de verão ("Tá calor?"). Mesmo visual e área segura dos outros flyers.
+  PNG: node video-render/render.js png flyer-verao.html flyer-verao.png
+  MP4: node video-render/render.js video "flyer-verao.html?video" video-verao-stories.mp4 15
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Pacifico&family=Poppins:wght@600;700;800;900&display=block" rel="stylesheet">
+<link rel="stylesheet" href="soso.css">
+<link rel="stylesheet" href="anim.css">
+<style>
+  .flyer{--raysY:560px;background:radial-gradient(ellipse 85% 50% at 50% 26%,#fff1d2 0%,#ffe0ea 30%,#ffcfe2 55%,#ffbdd8 78%,#f5a6c8 100%)}
+  .rays{background:repeating-conic-gradient(from 0deg,rgba(255,255,255,.55) 0deg 7deg,transparent 7deg 16deg)}
+
+  .sun{position:absolute;z-index:1;left:540px;top:556px;width:270px;height:270px;margin:-135px 0 0 -135px;border-radius:50%;
+    background:radial-gradient(circle at 40% 35%,#fffbe0,#ffe35a 35%,#ffb320 70%,#ff8a00);
+    box-shadow:0 0 60px 20px rgba(255,210,80,.7),0 0 150px 50px rgba(255,170,60,.4)}
+  .video .sun{animation:sunPulse 2.6s ease-in-out infinite alternate}
+  @keyframes sunPulse{from{scale:1}to{scale:1.07}}
+
+  header{position:relative;z-index:2;text-align:center;padding-top:142px}
+  .brand{font-size:92px}
+  .big{font-size:236px}
+  .tag{margin-top:26px;font-size:46px}
+  .title-wrap{margin-top:34px}
+  .big{line-height:.86}
+
+  .hero{position:absolute;z-index:2;left:0;right:0;top:780px;height:680px}
+  .hero .slot{position:absolute;bottom:0;width:160px;height:420px}
+  .ice{position:absolute;width:var(--w,120px);height:var(--w,120px);border-radius:22px;rotate:var(--r,12deg);
+    background:linear-gradient(135deg,rgba(255,255,255,.95),rgba(210,240,255,.55) 45%,rgba(150,215,255,.45));
+    box-shadow:inset 0 0 0 4px rgba(255,255,255,.8),inset -14px -14px 26px rgba(70,150,220,.4),inset 10px 10px 18px #fff,0 22px 26px rgba(60,0,25,.35)}
+  .ice::after{content:"";position:absolute;left:18%;top:14%;width:28%;height:12%;border-radius:8px;background:rgba(255,255,255,.95);rotate:-20deg}
+  .splash{position:absolute;left:170px;bottom:-40px;width:740px;height:150px;border-radius:50%;
+    background:radial-gradient(ellipse at 50% 40%,#fff,var(--cream) 45%,rgba(255,240,225,.0) 72%)}
+  .hero .seal{left:30px;top:20px;rotate:-12deg}
+
+  .info{position:absolute;z-index:3;left:90px;right:90px;top:1478px;height:120px;text-align:center;
+    display:flex;align-items:center;justify-content:center;gap:26px}
+  .info .card{flex:1;height:112px;display:flex;align-items:center;justify-content:center;gap:12px;padding:0 18px;
+    font:400 38px/1.05 'Lilita One',sans-serif;color:var(--pink4);text-align:left}
+  .info .card span{font-size:56px}
+  .cta{--ctaB:56px}
+</style>
+</head>
+<body>
+<div class="flyer" data-slam="1.75" data-ring-y="512" data-sway="9.6" data-sweeps="2.05,10.2,13.6">
+  <div class="rays"></div>
+  <div class="dots"></div>
+  <div class="sprinkles" data-n="26"></div>
+  <div class="sun a-bounce" style="--t:.2s"></div>
+  <div class="drip"></div>
+
+  <header>
+    <span class="x3d brand a-zoom" style="--t:.5s" data-text="Soso &amp; Lala">Soso &amp; Lala</span>
+    <div class="title-wrap"><h1 class="x3d big a-slam" style="--t:1.3s" data-text="TÁ CALOR?">TÁ CALOR?</h1></div>
+    <div class="tag a-fade" style="--t:2.3s">Geladinho gourmet <b>resolve!</b> 😋</div>
+  </header>
+
+  <section class="hero">
+    <div class="splash a-bounce" style="--t:2.8s"></div>
+    <div class="slot" style="left:170px"><div class="bag a-wiggle" data-f="stikadinho" style="--s:1.2;--r:-18deg;--t:3.2s" data-stk></div></div>
+    <div class="slot" style="left:750px"><div class="bag a-wiggle" data-f="maracuja" style="--s:1.2;--r:18deg;--t:3.5s" data-stk></div></div>
+    <div class="slot" style="left:460px"><div class="bag a-wiggle" data-f="ninho-nutella" style="--s:1.48;--t:3.9s" data-stk></div></div>
+    <div class="ice a-spin" style="left:34px;bottom:-40px;--w:120px;--r:-14deg;--t:4.6s"></div>
+    <div class="ice a-spin" style="left:330px;bottom:-34px;--w:96px;--r:20deg;--t:4.8s"></div>
+    <div class="ice a-spin" style="left:660px;bottom:-34px;--w:104px;--r:-8deg;--t:5s"></div>
+    <div class="ice a-spin" style="left:930px;bottom:-40px;--w:116px;--r:16deg;--t:5.2s"></div>
+    <div class="seal a-seal" style="--t:5.8s"><span>Cremosos</span><b>DE VERDADE</b><span>bem geladinho</span></div>
+  </section>
+
+  <section class="info">
+    <div class="card a-cardL" style="--t:6.6s"><span>🥛</span>Ingredientes<br>premium</div>
+    <div class="card a-cardR" style="--t:7.2s"><span>🍧</span>Gourmet<br>no saquinho</div>
+  </section>
+
+  <section class="cta">
+    <div class="btn a-cta" style="--t:9s">GARANTA O SEU!</div><br>
+    <div class="handle a-fade" style="--t:9.8s"><span class="ig"></span>@geladinho_gourmetsoso.lala</div>
+  </section>
+</div>
+<script src="sabores.js"></script>
+<script src="soso.js"></script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html><meta charset="utf-8">
+<!--
+  encoder.html — codificador de vídeo que roda dentro do Chrome.
+  O render.js manda os quadros (JPEG em base64) e esta página:
+    1. transforma cada JPEG em um VideoFrame,
+    2. codifica em H.264 com a API WebCodecs (VideoEncoder),
+    3. junta tudo num arquivo .mp4 com a biblioteca mp4-muxer,
+    4. devolve o .mp4 em base64 para o render.js salvar.
+-->
+<script src="node_modules/mp4-muxer/build/mp4-muxer.js"></script>
+<script>
+let muxer, encoder, fps;
+
+// Prepara o "montador" do MP4 e o codificador H.264 (12 Mbps, perfil High)
+window.startEncoder = async (W, H, FPS) => {
+  fps = FPS;
+  muxer = new Mp4Muxer.Muxer({ target: new Mp4Muxer.ArrayBufferTarget(),
+    video: { codec: 'avc', width: W, height: H, frameRate: FPS }, fastStart: 'in-memory' });
+  encoder = new VideoEncoder({ output: (c, m) => muxer.addVideoChunk(c, m), error: e => { window.encErr = String(e); } });
+  encoder.configure({ codec: 'avc1.640033', width: W, height: H, bitrate: 12e6, framerate: FPS, avc: { format: 'avc' } });
+};
+
+// Recebe o quadro i, codifica e espera a fila esvaziar (evita estourar a memória)
+window.addFrame = async (b64, i) => {
+  if (window.encErr) throw new Error(window.encErr);
+  const blob = await (await fetch('data:image/jpeg;base64,' + b64)).blob();
+  const bmp = await createImageBitmap(blob);
+  // timestamp em microssegundos; um quadro-chave a cada 2 s
+  const f = new VideoFrame(bmp, { timestamp: Math.round(i * 1e6 / fps), duration: Math.round(1e6 / fps) });
+  encoder.encode(f, { keyFrame: i % (fps * 2) === 0 }); f.close(); bmp.close();
+  while (encoder.encodeQueueSize > 4) await new Promise(r => setTimeout(r, 5));
+};
+
+// Termina a codificação e devolve o MP4 em base64 (em pedaços, para não estourar a pilha)
+window.finish = async () => {
+  await encoder.flush(); muxer.finalize();
+  const u8 = new Uint8Array(muxer.target.buffer); let s = '';
+  for (let i = 0; i < u8.length; i += 0x8000) s += String.fromCharCode.apply(null, u8.subarray(i, i + 0x8000));
+  return btoa(s);
+};
+</script>

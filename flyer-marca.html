@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Flyer 3D – Soso &amp; Lala – Geladinho Gourmet</title>
+<!--
+  Apresentação da marca. Conteúdo dentro de .safe (área segura dos stories; confira com ?guias). Visual em soso.css, saquinhos desenhados em CSS por soso.js.
+  PNG: node video-render/render.js png flyer-marca.html flyer-marca.png
+  MP4: node video-render/render.js video "flyer-marca.html?video" video-marca-stories.mp4 15
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Pacifico&family=Poppins:wght@600;700;800;900&display=block" rel="stylesheet">
+<link rel="stylesheet" href="soso.css">
+<link rel="stylesheet" href="anim.css">
+<style>
+  header{position:relative;z-index:2;text-align:center;padding-top:150px}
+  .brand{font-size:132px}
+  .title-wrap{margin-top:0}
+  .big{font-size:190px}
+  .tag{margin-top:34px;font-size:38px}
+
+  .hero{position:absolute;z-index:2;left:0;right:0;top:740px;height:600px}
+  .hero .glow{position:absolute;left:190px;top:40px;width:700px;height:560px;border-radius:50%;
+    background:radial-gradient(circle,rgba(255,255,255,.6),rgba(255,255,255,0) 65%)}
+  .plate{position:absolute;left:150px;bottom:-30px;width:780px;height:120px;border-radius:50%;
+    background:radial-gradient(ellipse at 50% 35%,#fff,var(--cream) 50%,#f0cfae);
+    box-shadow:0 14px 0 #d9a77f,0 18px 0 var(--choc3),0 40px 40px rgba(60,0,25,.55)}
+  .hero .slot{position:absolute;bottom:20px;width:160px;height:420px}
+  .hero .seal{right:30px;top:-10px}
+
+  .feats{position:absolute;z-index:2;left:40px;right:40px;top:1418px;display:grid;grid-template-columns:repeat(3,1fr);gap:22px;perspective:1400px}
+  .feats .card{height:170px;padding:18px 14px;text-align:center}
+  .feats .card:nth-child(1){transform:rotateY(12deg)}
+  .feats .card:nth-child(3){transform:rotateY(-12deg)}
+  .feats .ico{position:absolute;left:50%;top:-46px;margin-left:-44px;width:88px;height:88px;border-radius:50%;
+    background:radial-gradient(circle at 35% 30%,#ff8cc2,var(--pink3) 60%,var(--pink4));border:5px solid #fff;
+    box-shadow:0 7px 0 var(--pink5),0 14px 16px rgba(60,0,25,.45);display:flex;align-items:center;justify-content:center;font-size:44px}
+  .feats h3{margin-top:44px;font:400 38px/1 'Lilita One',sans-serif;color:var(--pink4);letter-spacing:1px}
+  .feats p{margin-top:6px;font:800 21px/1.15 'Poppins',sans-serif;color:var(--choc2)}
+  .cta{--ctaB:56px}
+</style>
+</head>
+<body>
+<div class="flyer" data-slam="2.05" data-ring-y="568" data-sway="9.6" data-sweeps="2.35,10.2,13.6">
+  <div class="rays"></div>
+  <div class="dots"></div>
+  <div class="sprinkles" data-n="34"></div>
+  <div class="drip"></div>
+
+  <header>
+    <span class="x3d brand a-zoom" style="--t:.6s" data-text="Soso &amp; Lala">Soso &amp; Lala</span>
+    <div class="title-wrap"><h1 class="x3d big a-slam" style="--t:1.6s" data-text="GELADINHO">GELADINHO</h1></div>
+    <div class="a-flip" style="--t:2.4s"><span class="ribbon">GOURMET</span></div>
+    <div class="tag a-fade" style="--t:2.9s">O verdadeiro sabor gourmet <b>no saquinho!</b></div>
+  </header>
+
+  <section class="hero">
+    <div class="glow a-bounce" style="--t:3.2s"></div>
+    <div class="plate a-bounce" style="--t:3.3s"></div>
+    <div class="slot" style="left:96px"><div class="bag a-wiggle" data-f="maracuja" style="--s:.9;--r:-22deg;--t:3.5s"></div></div>
+    <div class="slot" style="left:824px"><div class="bag a-wiggle" data-f="oreo" style="--s:.9;--r:22deg;--t:3.75s"></div></div>
+    <div class="slot" style="left:230px"><div class="bag a-wiggle" data-f="stikadinho" style="--s:1.15;--r:-11deg;--t:4s" data-stk></div></div>
+    <div class="slot" style="left:610px"><div class="bag a-wiggle" data-f="kinder" style="--s:1.15;--r:11deg;--t:4.25s" data-stk></div></div>
+    <div class="slot" style="left:460px"><div class="bag a-wiggle" data-f="ninho-nutella" style="--s:1.4;--t:4.6s" data-stk></div></div>
+    <div class="seal a-seal" style="--t:5.6s"><span>Cremosos</span><b>DE VERDADE</b><span>experimenta!</span></div>
+  </section>
+
+  <section class="feats">
+    <div class="card a-cardL" style="--t:6.4s"><div class="ico">🥛</div><h3>PREMIUM</h3><p>Feitos com ingredientes premium</p></div>
+    <div class="card a-cardU" style="--t:7s"><div class="ico">🤤</div><h3>CREMOSOS</h3><p>Cremosos de verdade, do jeitinho que você ama</p></div>
+    <div class="card a-cardR" style="--t:7.6s"><div class="ico">🍧</div><h3>SABORES</h3><p>Vários sabores gourmet pra escolher</p></div>
+  </section>
+
+  <section class="cta">
+    <div class="btn a-cta" style="--t:9s">PEÇA JÁ O SEU!</div><br>
+    <div class="handle a-fade" style="--t:9.8s"><span class="ig"></span>@geladinho_gourmetsoso.lala</div>
+  </section>
+</div>
+<script src="sabores.js"></script>
+<script src="soso.js"></script>
+</body>
+</html>

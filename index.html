@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<!--
+  Galeria do projeto Soso & Lala: mostra cada flyer (PNG) e o vídeo (MP4) lado a lado.
+  Os flyers em si são as páginas flyer-*.html, em 1080x1920 (formato stories);
+  os PNG e MP4 são gerados a partir delas com video-render/render.js.
+-->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Soso & Lala · Flyers 3D e vídeos</title>
+<meta name="description" content="Flyers 3D e vídeos para os stories de uma marca de geladinho gourmet, com o cardápio gerado a partir de um único arquivo de dados.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@400;600&display=swap">
+<style>
+  :root{--bg:#ffe4ee;--card:#fff4f8;--ink:#2b1620;--mut:#7a5563;--acc:#e2296f;--acc2:#8a1f3d}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Poppins,system-ui,sans-serif}
+  header,main,footer{max-width:1100px;margin:0 auto;padding:0 20px}
+  header{padding-top:48px;padding-bottom:24px;text-align:center}
+  h1{font-family:"Pacifico",cursive;font-weight:400;font-size:clamp(40px,7vw,72px);line-height:1;margin:0;color:var(--acc)}
+  .sub{font-weight:600;color:var(--acc2);margin:.3em 0 1em;letter-spacing:.04em;text-transform:uppercase;font-size:14px}
+  header p{max-width:640px;margin:0 auto;color:var(--mut)}
+  .tags{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:18px}
+  .tags span{border:1px solid var(--acc);color:var(--acc);border-radius:999px;padding:3px 12px;font-size:13px}
+  /* Um card por peça: flyer e vídeo lado a lado (empilham no celular) */
+  .item{background:var(--card);border-radius:20px;padding:22px;margin:22px 0;box-shadow:0 10px 30px -18px rgba(0,0,0,.5)}
+  .item h2,.orig h2{margin:0 0 14px;font-size:22px}
+  .media{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:640px}
+  figure{margin:0}
+  img,video{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;border-radius:14px;background:#0003}
+  figcaption{font-size:13px;color:var(--mut);margin-top:6px;text-align:center}
+  .src{display:inline-block;margin-top:14px;color:var(--acc);font-weight:600;text-decoration:none}
+  .src:hover{text-decoration:underline}
+  .orig{margin:40px 0} .orig p{color:var(--mut);margin:0 0 14px}
+  .orig .row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+  .orig img{aspect-ratio:auto;object-fit:contain}
+  footer{padding:30px 20px 50px;text-align:center;color:var(--mut);font-size:14px}
+  footer a{color:var(--acc)}
+  @media(max-width:640px){.media,.orig .row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Soso & Lala</h1>
+  <div class="sub">Geladinho gourmet</div>
+  <p>Flyers 3D e vídeos para os stories de uma marca de geladinho gourmet, com o cardápio gerado a partir de um único arquivo de dados. Cada peça é uma página HTML + CSS com efeito 3D, exportada como imagem e vídeo no formato dos stories (1080×1920).</p>
+  <div class="tags"><span>HTML</span><span>CSS 3D</span><span>JavaScript</span><span>Node.js</span><span>Puppeteer</span><span>WebCodecs</span></div>
+</header>
+<main>
+    <article class="item">
+      <h2>A marca</h2>
+      <div class="media">
+        <figure><img src="flyer-marca.png" alt="Flyer A marca" loading="lazy" width="1080" height="1920"><figcaption>Flyer (PNG)</figcaption></figure>
+        <figure><video src="video-marca-stories.mp4" poster="flyer-marca.png" controls muted playsinline preload="none" width="1080" height="1920"></video><figcaption>Vídeo (MP4)</figcaption></figure>
+      </div>
+      <a class="src" href="https://github.com/Dgduarte7/flyer-soso-lala/blob/main/flyer-marca.html">Ver o código (flyer-marca.html) →</a>
+    </article>
+    <article class="item">
+      <h2>Sabores</h2>
+      <div class="media">
+        <figure><img src="flyer-sabores.png" alt="Flyer Sabores" loading="lazy" width="1080" height="1920"><figcaption>Flyer (PNG)</figcaption></figure>
+        <figure><video src="video-sabores-stories.mp4" poster="flyer-sabores.png" controls muted playsinline preload="none" width="1080" height="1920"></video><figcaption>Vídeo (MP4)</figcaption></figure>
+      </div>
+      <a class="src" href="https://github.com/Dgduarte7/flyer-soso-lala/blob/main/flyer-sabores.html">Ver o código (flyer-sabores.html) →</a>
+    </article>
+    <article class="item">
+      <h2>Tá calor? (verão)</h2>
+      <div class="media">
+        <figure><img src="flyer-verao.png" alt="Flyer Tá calor? (verão)" loading="lazy" width="1080" height="1920"><figcaption>Flyer (PNG)</figcaption></figure>
+        <figure><video src="video-verao-stories.mp4" poster="flyer-verao.png" controls muted playsinline preload="none" width="1080" height="1920"></video><figcaption>Vídeo (MP4)</figcaption></figure>
+      </div>
+      <a class="src" href="https://github.com/Dgduarte7/flyer-soso-lala/blob/main/flyer-verao.html">Ver o código (flyer-verao.html) →</a>
+    </article>
+    <article class="item">
+      <h2>Cardápio em vídeo (24 s)</h2>
+      <div class="media">
+        <figure><img src="flyer-sabores.png" alt="Flyer Cardápio em vídeo (24 s)" loading="lazy" width="1080" height="1920"><figcaption>Flyer (PNG)</figcaption></figure>
+        <figure><video src="video-cardapio-stories.mp4" poster="flyer-sabores.png" controls muted playsinline preload="none" width="1080" height="1920"></video><figcaption>Vídeo (MP4)</figcaption></figure>
+      </div>
+      <a class="src" href="https://github.com/Dgduarte7/flyer-soso-lala/blob/main/video-cardapio.html">Ver o código (video-cardapio.html) →</a>
+    </article>
+</main>
+<footer>
+  Feito por <b>Douglas Duarte</b> · <a href="https://github.com/Dgduarte7/flyer-soso-lala">Código no GitHub</a> · <a href="https://github.com/Dgduarte7">Outros projetos</a>
+</footer>
+</body>
+</html>
